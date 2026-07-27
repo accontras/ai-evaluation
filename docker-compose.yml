@@ -27,7 +27,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/eval_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: 2396308dqf
-      LLM_API_KEY: ${LLM_API_KEY:-sk-0e7c2ba3e6ac4ef1867deddb70494bf8}
+      LLM_API_KEY: ${LLM_API_KEY}
     depends_on:
       mysql:
         condition: service_healthy

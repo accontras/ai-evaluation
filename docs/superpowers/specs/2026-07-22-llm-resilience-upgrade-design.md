@@ -38,7 +38,7 @@ llm:
   primary:
     provider: deepseek
     base-url: https://api.deepseek.com
-    api-key: ${DEEPSEEK_API_KEY:sk-0e7c2ba3e6ac4ef1867deddb70494bf8}
+    api-key: ${DEEPSEEK_API_KEY}
     model: deepseek-chat
     temperature: 0.3
   fallbacks:

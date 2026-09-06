@@ -79,7 +79,7 @@ public class TreeAggregator {
 
         String mode = node.getStage().getAggregateMode() != null
                 ? node.getStage().getAggregateMode() : DEFAULT_MODE;
-        int stageWeight = node.getStage().getWeight() != null ? node.getStage().getWeight() : 100;
+
 
         Map<String, BigDecimal> leafScores = new LinkedHashMap<>();
         BigDecimal totalWeighted = BigDecimal.ZERO;
@@ -105,8 +105,10 @@ public class TreeAggregator {
             sum = sum.add(score);
             if (min == null || score.compareTo(min) < 0) min = score;
 
-            totalWeighted = totalWeighted.add(score.multiply(BigDecimal.valueOf(stageWeight)));
-            totalWeight += stageWeight;
+            // FIX(03d): 指标级权重——此前误用 stage.weight（所有指标共享同一权重），weighted_avg 在数学上退化为算术平均
+            int w = mi.getWeight() != null ? mi.getWeight() : 100;
+            totalWeighted = totalWeighted.add(score.multiply(BigDecimal.valueOf(w)));
+            totalWeight += w;
         }
 
         if (count == 0) return defaultScore(node);

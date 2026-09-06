@@ -14,6 +14,8 @@ public class EvalModelIndex {
     private Integer sn;
     private BigDecimal scoreCap;
     private BigDecimal scoreFloor;
+    /** 指标在 LEAF 聚合中的权重（V012）。null=等权(100)。此前聚合误用 stage.weight 导致 weighted_avg 退化 */
+    private Integer weight;
     private String queryDataSet;
     private String dimensionOptions;
     private String dataSource;
@@ -40,6 +42,8 @@ public class EvalModelIndex {
     public void setScoreCap(BigDecimal scoreCap) { this.scoreCap = scoreCap; }
     public BigDecimal getScoreFloor() { return scoreFloor; }
     public void setScoreFloor(BigDecimal scoreFloor) { this.scoreFloor = scoreFloor; }
+    public Integer getWeight() { return weight; }
+    public void setWeight(Integer weight) { this.weight = weight; }
     public String getQueryDataSet() { return queryDataSet; }
     public void setQueryDataSet(String queryDataSet) { this.queryDataSet = queryDataSet; }
     public String getDimensionOptions() { return dimensionOptions; }

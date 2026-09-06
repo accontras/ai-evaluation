@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.1 (2026-09-06)
+
+### 修复
+- **LEAF 聚合权重退化（数学缺陷）**: `TreeAggregator.aggregateLeaf` 此前给每个指标都用 `stage.weight` 加权——所有指标共享同一权重，`weighted_avg` 在数学上退化为算术平均。修复：`EvalModelIndex` 新增指标级 `weight` 字段（V012 迁移，null=等权100，行为向后兼容），聚合改用 `mi.weight`。发现过程见 `career/面试复盘/总部AI架构师-20260818/03d-P0清欠实录.md`。编译验证通过（JDK 17 / mvn compile）。
+
 ## v1.0.0 (2026-07-21)
 
 ### AI 工程化
